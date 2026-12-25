@@ -1,0 +1,7 @@
+# price data (not redistributed)
+data/etf_data/
+# script outputs
+output/
+__pycache__/
+*.pyc
+.DS_Store

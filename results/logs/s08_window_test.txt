@@ -1,0 +1,65 @@
+
+growth_jan, mean over 4 proxies and 3 budgets
+ schedule  Monthly  Quarterly  Semi-annual  Annual
+window                                           
+21          3.929      4.291        5.453   3.712
+63          5.193      4.707        4.867   4.814
+126         5.872      5.682        5.542   4.701
+252         5.809      4.543        5.041   5.237
+
+growth, mean over 4 proxies and 3 budgets
+ schedule  Monthly  Quarterly  Semi-annual  Annual
+window                                           
+21          3.929      4.476        4.869   5.024
+63          5.193      5.356        5.720   5.610
+126         5.872      6.096        6.121   5.811
+252         5.809      5.391        5.679   5.224
+
+vol, mean over 4 proxies and 3 budgets
+ schedule  Monthly  Quarterly  Semi-annual  Annual
+window                                           
+21         10.099     11.588       12.617  13.056
+63         10.013     11.377       12.095  12.455
+126        11.122     11.818       12.169  12.449
+252        11.147     11.779       12.013  12.354
+
+ratio, mean over 4 proxies and 3 budgets
+ schedule  Monthly  Quarterly  Semi-annual  Annual
+window                                           
+21          0.392      0.385        0.389   0.389
+63          0.519      0.468        0.481   0.456
+126         0.533      0.520        0.513   0.474
+252         0.516      0.464        0.482   0.428
+
+coupled design, January start, growth
+ schedule           Monthly  Quarterly  Semi-annual  Annual
+proxy      budget                                         
+IQR        0.05       3.90       3.50         3.99    3.71
+           0.10       4.54       5.62         6.56    6.26
+           0.15       4.98       6.36         7.02    6.68
+MAD        0.05       2.63       3.02         3.53    3.30
+           0.10       3.99       4.94         6.38    5.56
+           0.15       4.64       5.84         6.45    7.09
+P95        0.05       3.03       2.75         3.52    2.86
+           0.10       4.07       4.99         6.39    5.30
+           0.15       4.40       6.16         6.57    6.82
+Volatility 0.05       2.54       2.67         3.28    3.12
+           0.10       3.91       4.81         6.41    5.08
+           0.15       4.52       5.83         6.40    7.05
+growth mean range: across windows (schedule fixed) 1.583 | across schedules (window fixed) 0.718 | coupled diagonal 2.207 | across proxies 0.826
+vol mean range: across windows (schedule fixed) 1.478 | across schedules (window fixed) 1.983 | coupled diagonal 2.472 | across proxies 1.847
+ratio mean range: across windows (schedule fixed) 0.123 | across schedules (window fixed) 0.065 | coupled diagonal 0.122 | across proxies 0.024
+coupled: semi-annual/126 minus monthly/21: +2.08 [-0.56, +4.72]
+coupled: annual/252 minus monthly/21: +1.23 [-1.54, +3.92]
+window 21: semi-annual minus monthly: +0.89 [-1.54, +3.17]
+window 63: semi-annual minus monthly: +0.50 [-1.53, +2.44]
+window 126: semi-annual minus monthly: +0.24 [-1.19, +1.58]
+window 252: semi-annual minus monthly: -0.12 [-1.18, +0.85]
+Monthly: window 126 minus 21: +1.84 [-0.55, +4.20]
+Monthly: window 252 minus 21: +1.78 [-0.75, +4.26]
+Quarterly: window 126 minus 21: +1.53 [+0.03, +3.00]
+Quarterly: window 252 minus 21: +0.86 [-0.84, +2.56]
+Semi-annual: window 126 minus 21: +1.18 [+0.15, +2.33]
+Semi-annual: window 252 minus 21: +0.77 [-0.61, +2.15]
+Annual: window 126 minus 21: +0.74 [-0.08, +1.58]
+Annual: window 252 minus 21: +0.19 [-0.93, +1.27]

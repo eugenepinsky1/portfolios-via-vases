@@ -1,0 +1,32 @@
+  fund       MAD         H  excess%  days_above_mean    upper    lower       G       K  G_mean  K_mean
+0  XLB  104.8378  104.8098   0.0268          50.9867  50.8496  53.9601 -0.0297  0.6641 -0.0197  0.6996
+1  XLE  125.3710  125.3511   0.0159          50.7216  61.3591  63.9920 -0.0210  0.6603 -0.0144  0.6970
+2  XLF  112.2002  112.1905   0.0086          50.6480  55.1659  57.0246 -0.0166  0.7047 -0.0130  0.7678
+3  XLI   91.4184   91.3435   0.0819          51.8262  43.7323  47.6112 -0.0425  0.6797 -0.0365  0.7207
+4  XLK  111.2178  111.0803   0.1236          52.2239  52.6375  58.4428 -0.0523  0.6978 -0.0445  0.7449
+5  XLP   66.8404   66.8149   0.0381          51.3697  32.5415  34.2734 -0.0259  0.6613 -0.0274  0.6990
+6  XLV   78.3110   78.2959   0.0193          50.6480  38.2111  40.0848 -0.0239  0.6628 -0.0130  0.7010
+7  XLU   83.6500   83.5403   0.1311          51.9882  39.0873  44.4530 -0.0642  0.6592 -0.0398  0.6946
+8  XLY   99.4956   99.4201   0.0760          51.6495  47.5059  51.9142 -0.0443  0.6759 -0.0330  0.7191
+9   EW   76.0878   75.9989   0.1169          52.1797  36.1465  39.8524 -0.0488  0.6941 -0.0436  0.7436
+MAD: assets 97.04, EW 76.09, cancelled 21.59%
+H: assets 96.98, EW 76.00, cancelled 21.64%
+re-stacked EW: MAD* 97.02920016145738 H* 96.98293013266559
+cap 0.25 | pinched days mean 3.62 sum with limits (array([ 9, 10]), array([272,  40])) | weight moved vs min MAD(mean) 0.022 vs min var 0.088 | excess MAD of min H % 0.0592602833073037 excess H of min MAD % 0.050832275745149876
+cap None | pinched days mean 9.0 sum with limits (array([9]), array([312])) | weight moved vs min MAD(mean) 0.063 vs min var 0.25 | excess MAD of min H % 0.152814379661879 excess H of min MAD % 0.11426721891735485
+min H   Monthly      growth 7.89 net 7.86 vol 15.21 MAD 63.6 H 63.55 G -0.062 K 0.684 l5 2.28 l5/MAD 3.58 UL 1.115 Calmar 0.18 turn 0.11
+min H   Quarterly    growth 7.86 net 7.84 vol 15.25 MAD 63.8 H 63.75 G -0.057 K 0.684 l5 2.28 l5/MAD 3.57 UL 1.114 Calmar 0.18 turn 0.20
+min H   Semi-annual  growth 7.88 net 7.86 vol 15.28 MAD 64.0 H 63.93 G -0.066 K 0.683 l5 2.29 l5/MAD 3.58 UL 1.114 Calmar 0.18 turn 0.30
+min H   Annual       growth 8.12 net 8.12 vol 15.40 MAD 64.8 H 64.74 G -0.057 K 0.680 l5 2.31 l5/MAD 3.57 UL 1.116 Calmar 0.18 turn 0.43
+min MAD Monthly      growth 7.82 net 7.79 vol 15.20 MAD 63.6 H 63.50 G -0.064 K 0.685 l5 2.28 l5/MAD 3.58 UL 1.114 Calmar 0.18 turn 0.11
+min MAD Quarterly    growth 7.82 net 7.81 vol 15.26 MAD 63.8 H 63.70 G -0.062 K 0.684 l5 2.28 l5/MAD 3.58 UL 1.114 Calmar 0.18 turn 0.20
+min MAD Semi-annual  growth 7.74 net 7.73 vol 15.28 MAD 64.0 H 63.84 G -0.070 K 0.685 l5 2.29 l5/MAD 3.58 UL 1.113 Calmar 0.17 turn 0.29
+min MAD Annual       growth 7.97 net 7.96 vol 15.38 MAD 64.7 H 64.59 G -0.059 K 0.681 l5 2.31 l5/MAD 3.57 UL 1.114 Calmar 0.18 turn 0.42
+min var Monthly      growth 8.16 net 8.13 vol 15.11 MAD 63.6 H 63.47 G -0.059 K 0.682 l5 2.26 l5/MAD 3.55 UL 1.118 Calmar 0.18 turn 0.10
+min var Quarterly    growth 8.04 net 8.02 vol 15.18 MAD 63.8 H 63.70 G -0.063 K 0.682 l5 2.27 l5/MAD 3.55 UL 1.116 Calmar 0.18 turn 0.19
+min var Semi-annual  growth 7.94 net 7.92 vol 15.17 MAD 63.8 H 63.74 G -0.064 K 0.682 l5 2.27 l5/MAD 3.56 UL 1.115 Calmar 0.17 turn 0.29
+min var Annual       growth 8.27 net 8.27 vol 15.25 MAD 64.4 H 64.30 G -0.057 K 0.678 l5 2.28 l5/MAD 3.54 UL 1.119 Calmar 0.18 turn 0.41
+min H minus min MAD, monthly: vol, MAD, H, growth [0.007 0.052 0.051 0.067] [[-0.013, -0.015, -0.018, -0.068], [0.027, 0.12, 0.118, 0.206]]
+krater .5 minus min H: G, l5/H, growth [-0.007 -0.069  0.619] [[-0.022, -0.128, -0.808], [0.01, -0.015, 1.982]]
+equal weight H 75.73931743406666
+figure: MAD, H, G 0.8583328680688627 0.7931095991992176 0.5088117489962172 0.858332868068863 0.7931095991992175

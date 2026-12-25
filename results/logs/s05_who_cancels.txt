@@ -1,0 +1,20 @@
+fund: share of the cancelled volume %, days against portfolio %, own gross moves against portfolio % (all, calm 90, turbulent 10)
+XLB 8.7 17.1 7.7 8.3 5.5
+XLE 19.6 25.1 14.6 16.3 7.5
+XLF 8.6 17.1 7.2 7.8 5.2
+XLI 4.6 14.0 4.7 5.1 2.8
+XLK 13.2 21.8 11.1 11.7 8.6
+XLP 10.6 23.7 14.9 15.8 11.0
+XLV 10.1 22.7 12.0 12.8 8.8
+XLU 16.6 28.3 18.6 20.4 10.8
+XLY 8.1 18.0 7.6 8.4 4.3
+base skew -0.005 [-0.020,+0.009] l5/MAD -0.074 [-0.131,-0.022] growth +0.69 [-0.68,+2.06]
+2000-2012 skew -0.009 [-0.029,+0.010] l5/MAD -0.036 [-0.104,+0.032] growth +0.93 [-1.09,+2.96]
+2013-2025 skew -0.004 [-0.029,+0.020] l5/MAD -0.109 [-0.199,-0.009] growth +0.44 [-1.35,+2.19]
+cap 40% skew +0.006 [-0.014,+0.024] l5/MAD -0.056 [-0.132,+0.022] growth +2.12 [+0.46,+3.83]
+no cap skew +0.001 [-0.017,+0.022] l5/MAD -0.128 [-0.223,-0.035] growth +2.12 [+0.37,+3.98]
+reference min variance skew -0.003 [-0.018,+0.012] l5/MAD -0.053 [-0.108,+0.002] growth +0.43 [-0.87,+1.82]
+equal cancelled share OOS 21.0 vol drift/const 18.267 18.350 log growth drift/const 8.27 8.49
+min variance cancelled share OOS 21.8 vol drift/const 15.109 15.155 log growth drift/const 7.84 7.99
+min MAD cancelled share OOS 22.1 vol drift/const 15.199 15.260 log growth drift/const 7.53 7.68
+krater .5 cancelled share OOS 19.3 vol drift/const 15.763 15.807 log growth drift/const 8.21 8.37
