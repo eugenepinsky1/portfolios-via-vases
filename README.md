@@ -2,7 +2,7 @@
 
 Code, result tables and figures for
 
-> E. Pinsky, *Portfolios as Double Vessels: What Diversification Cancels*. Manuscript in preparation for *Risks*.
+> E. Pinsky, *Portfolios as Double Vessels: What Diversification Cancels*. Manuscript in preparation.
 
 The paper reads the return record of a portfolio as a pair of vessels. Each gaining day is a slice of the upper vessel, each losing day a slice of the lower one, and the radius of a slice is the size of the move. Mixing assets removes the same amount from the average gain and from the average loss; the paper measures how much is cancelled for nine U.S. sector funds (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY), after calm and after turbulent markets. It compares the Markowitz and minimum-MAD portfolios as the vessels of least volume and of least wall area, compares deviations about the mean and about the median, tests portfolios fitted to a target shape out of sample, and separates the effect of the rebalancing schedule from that of the estimation window.
 
