@@ -32,7 +32,11 @@ On two processor cores the quick run takes about two minutes, and the window tes
 
 Each script can also run on its own; all take `--data` (default `data/etf_data`) and `--out` (default `output`). `s09` reads the table that `s08` writes; the others are independent.
 
-Run on the price files used for the paper, from a clean copy of this repository, the scripts reproduced every data table and figure of the paper exactly (Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, matplotlib 3.11.2). A fresh download will differ slightly where Yahoo Finance has revised its adjusted closes; see [`data/README.md`](data/README.md).
+Run on the price files used for the paper, from a clean copy of this repository, scripts `s01` to `s07` reproduced their figures and tables exactly (Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, matplotlib 3.11.2).
+
+The window test (`s08`) repeats exactly on one machine but not from one machine to another. The volatility and MAD portfolios agree to rounding error. The IQR and P95 problems are not convex, and tiny differences in arithmetic can lead the solver to another local optimum. In our second run, growth in the cells of Table 7 changed by at most about 0.03 percentage points, single IQR or P95 portfolios by up to 0.24, and no comparison changed its significance. `results/window_test.csv`, its log and Figure 12 are those of the paper.
+
+A fresh download will differ slightly where Yahoo Finance has revised its adjusted closes; see [`data/README.md`](data/README.md).
 
 | Script | Paper | Writes |
 |---|---|---|
