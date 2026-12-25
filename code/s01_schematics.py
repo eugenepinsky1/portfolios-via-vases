@@ -41,8 +41,9 @@ fig.tight_layout(); fig.savefig(OUT / "fig_order.png", dpi=400)
 m = 400; p = (np.arange(m) + .5) / m
 lek = np.where(p < .15, .25 + .75 * (p / .15) ** 1.5, 1.0); lek = lek / lek.mean()
 kra = np.where(p > .75, 1 + 1.0 * (np.clip(p - .75, 0, None) / .25) ** 1.5, 1.0); kra = kra / kra.mean()
-fig = plt.figure(figsize=(7, 2.9)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.7])
-ax = [fig.add_subplot(g) for g in gs]
+fig = plt.figure(figsize=(7, 4.1))  # the paper sets museum photographs over the two placeholders; they are not part of this repository
+ax = [fig.add_axes(b) for b in ([.025, .075, .2, .42], [.30, .075, .2, .42], [.62, .125, .365, .755])]
+for c in (.125, .40): fig.text(c, .76, "(photograph)", ha="center", va="center", color="#B9B3AD", fontsize=8)
 vessel(ax[0], lek[::10], BLUE, "Lekythos target"); vessel(ax[1], kra[::10], CLAY, "Krater target")
 ax[0].text(.5, -.02, "a few very bad days", transform=ax[0].transAxes, ha="center", va="top")
 ax[1].text(.5, -.02, "a few very good days", transform=ax[1].transAxes, ha="center", va="top")
@@ -52,8 +53,8 @@ ax[2].plot([0, 1], [0, 0], "k--", lw=1.2, label="Cylinder")
 ax[2].plot(x, F(kra) - x, color=CLAY, lw=2, label="Krater")
 ax[2].plot(x, F(lek) - x, color=BLUE, lw=2, ls="-.", label="Lekythos")
 ax[2].set(xlabel="Fraction p of days, worst first", ylabel="Fill curve minus cylinder's", xlim=(0, 1), ylim=(-.08, .006))
-ax[2].legend(loc="lower center", ncol=3, bbox_to_anchor=(.5, 1.0), handlelength=2.2)
-for a, l in zip(ax, "abc"): letter(a, l)
-fig.tight_layout(); fig.savefig(OUT / "fig_targets.png", dpi=400)
+ax[2].legend(loc="lower center", ncol=3, bbox_to_anchor=(.44, 1.0), handlelength=1.8, columnspacing=1.2)
+for c, l in zip((.012, .287, .535), "abc"): fig.text(c, .965, l, fontweight="bold", fontsize=10, va="center")
+fig.savefig(OUT / "fig_targets.png", dpi=400)
 s = lambda a: (a.mean() - np.median(a)) / np.abs(a - np.median(a)).mean()
 print("MAD skew lekythos, krater", s(lek), s(kra), "MAD", mad(lek), mad(kra))

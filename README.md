@@ -51,7 +51,7 @@ A fresh download will differ slightly where Yahoo Finance has revised its adjust
 | `s09_window_figure.py` | Figure 14 | `fig_window.png` |
 | `s10_one_curve.py` | Section 5.5, Figure 9, checks of Propositions 13 and 14; Section 8.4 (L-moments, persistence of shape), the cancelled share along the curve in Section 8.2, the minimum-λ₂ row of Table 8 | `one_curve.csv`, `fig_one_curve.png` |
 
-Numbers quoted in the text are in `results/logs/`. Tables 1 to 4 of the paper are descriptive and have no code. In the paper, photographs from the Museum of Fine Arts, Boston, stand above the drawings of Figures 2 and 3; they are not included here.
+Numbers quoted in the text are in `results/logs/`. Tables 1 to 4 of the paper are descriptive and have no code. In the paper, photographs from the Museum of Fine Arts, Boston, stand above the drawings of Figures 2, 3 and 10; they are not included here.
 
 ## Choices fixed in the code
 
