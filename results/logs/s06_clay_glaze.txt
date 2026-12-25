@@ -1,4 +1,6 @@
 cap 0.25 windows 312 | pinched days: mean 2.64 min 0 max 7 | weights at a limit 5.48 | sum (array([8, 9]), array([272,  40])) | pinched days of min variance 0 | weight moved between optima 0.086 | excess MAD of min var % 0.6203202177456417 | excess sd of min MAD % 0.5591332522590322
 cap None windows 312 | pinched days: mean 8.0 min 8 max 9 | weights at a limit 0.0 | sum (array([8, 9]), array([311,   1])) | pinched days of min variance 0 | weight moved between optima 0.251 | excess MAD of min var % 1.6640262014071836 | excess sd of min MAD % 1.6521208138663805
+fig_same_shape.png MAD [np.float64(0.738), np.float64(0.443), np.float64(0.59)] sd [np.float64(0.846), np.float64(0.508), np.float64(0.677)]
+fig_opposite_shapes.png MAD [np.float64(0.738), np.float64(0.457), np.float64(0.158)] sd [np.float64(0.846), np.float64(0.537), np.float64(0.19)]
 schematic: min volume at 0.279 min wall at 0.375 radii at min wall [0.    0.012 0.062 0.275 0.512 0.663 0.725 0.838 1.15  1.538]
 ball touches [0.43576471 1.03494118] diamond touches [0.         1.21842105] check L1 1.2184499999999998 1.2184210526315788

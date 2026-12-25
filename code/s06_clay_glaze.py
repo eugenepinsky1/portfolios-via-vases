@@ -1,4 +1,4 @@
-"""Section "Clay and Glaze": checks on the ETF data and the three figures (schematic). Usage: python code/s06_clay_glaze.py [--data data/etf_data] [--out output]"""
+"""Section "Clay and Glaze": checks on the ETF data and the figures (schematic). Usage: python code/s06_clay_glaze.py [--data data/etf_data] [--out output]"""
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -25,16 +25,48 @@ for cap in (.25, None):
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7.5, "legend.frameon": False, "axes.spines.top": False, "axes.spines.right": False})
 
-# ---------- Figure A: one day's discs
-fig, ax = plt.subplots(1, 2, figsize=(7, 2.15))
-for a, (x, y), t, s in zip(ax, ((1.0, .6), (1.0, -.6)), ("Same side: nothing cancels", "Opposite sides: the discs offset"), "ab"):
-    p = (x + y) / 2; cx = [0, 2.35, 5.1]
-    for c, r, col, nm in zip(cx, (x, y, p), (CLAY, BLUE, GREY), ("asset 1", "asset 2", "50/50 portfolio")):
-        a.add_patch(plt.Circle((c, 0), abs(r), fc=col, ec="k", lw=1.2, alpha=.9)); a.text(c, -1.2, f"{nm}\nmove {r:+.1f}%".replace("-", "−"), ha="center", va="top")
-        a.text(c, 1.1, f"area {np.pi*r*r:.2f}\nrim {2*np.pi*abs(r):.2f}", ha="center", va="bottom", fontsize=7.5)
-    a.text(1.27, 0, "+", ha="center", va="center", fontsize=12); a.annotate("", (4.15, 0), (3.2, 0), arrowprops=dict(arrowstyle="->", lw=1.2))
-    a.set(xlim=(-1.3, 6.4), ylim=(-2.1, 2.1), aspect="equal"); a.axis("off"); a.set_title(t, pad=4); a.text(-1.3, 2.25, s, fontweight="bold", fontsize=10)
-fig.tight_layout(); fig.savefig(out / "fig_discs.png", dpi=400, bbox_inches="tight", pad_inches=.03); plt.close(fig)
+# ---------- Figures A and B: diversification in vases (top) and in one day's discs (bottom); schematic, 41 days
+# The paper sets museum photographs above the drawings; they are not part of this repository.
+from matplotlib.patches import FancyArrowPatch, Polygon
+N = 41; y = (np.arange(N) + .5) / N
+b = np.sin(np.pi * y); b = (b - b.mean()) / (b.max() - b.mean())       # moves from the mean: average zero, +1 on the middle day
+KAPPA, H = .4, 2.9                                                      # slice area = 1 + KAPPA * move; height of a vase
+mad_ = lambda d: np.abs(d).mean()
+
+
+def vase(a, cx, d, col, kind):
+    """body: one slice per day; foot, neck and handles are ornament and drawn pale"""
+    r = np.sqrt(1 + KAPPA * d) * .92; h = H / N; pale = dict(fc="#EFE9E3", ec="#8C8279", lw=.8)
+    P = lambda pts: a.add_patch(Polygon([(cx + x, v) for x, v in pts] + [(cx - x, v) for x, v in pts[::-1]], closed=True, zorder=1, **pale))
+    C = lambda p, q, rad: a.add_patch(FancyArrowPatch(p, q, connectionstyle=f"arc3,rad={rad}", arrowstyle="-", color="#8C8279", lw=2.6, zorder=0))
+    if kind == "amphora":
+        for s in (-1, 1): C((cx + s * .36, H + .52), (cx + s * r[int(.86 * N)] * .97, .86 * H), -s * .75)
+        P([(r[-1], H), (.36, H + .16), (.33, H + .48), (.5, H + .62), (.5, H + .68)]); P([(r[0], 0), (.42, -.1), (.62, -.24)])
+    if kind == "kylix":
+        for s in (-1, 1): C((cx + s * r[int(.78 * N)] * .97, .76 * H), (cx + s * (r[-1] + .5), H + .08), s * .35)
+        P([(r[-1], H), (r[-1] * 1.03, H + .09)]); P([(r[0], 0), (r[0] * 1.05, -.12)])
+    if kind == "lekythos":
+        C((cx + .13, H + .5), (cx + r[-1] * .8, H + .08), -.75)
+        P([(r[-1], H), (.8, H + .1), (.17, H + .24), (.14, H + .46), (.3, H + .54), (.36, H + .68)]); P([(r[0], 0), (.45, -.1), (.62, -.14), (.62, -.24)])
+    a.barh(y * H, 2 * r, h, left=cx - r, color=col, ec="white", lw=.3, zorder=3)
+    a.plot(cx + .92 * np.array([-1, -1, 1, 1, -1]), H * np.array([0, 1, 1, 0, 0]), "k--", lw=.9, zorder=4)
+    k = N // 2; a.barh(y[k] * H, 2 * r[k], h * 1.5, left=cx - r[k], color="#FFD24D", ec="k", lw=.7, zorder=5)
+
+
+X0, X1, cx = -2.3, 10.2, (0., 3.5, 8.1)
+for z, d2, kinds, name in ((.6, .6 * b, ("amphora", "amphora", "amphora"), "fig_same_shape.png"),
+                           (-.6, -.6 * b + .3 * (2 * y - 1), ("amphora", "kylix", "lekythos"), "fig_opposite_shapes.png")):  # the kylix is wider at the bowl than at the foot
+    fig = plt.figure(figsize=(5.6, 5.6 * 7.6 / (X1 - X0))); a = fig.add_axes([0, 0, 1, 1]); a.set(xlim=(X0, X1), ylim=(-3.85, 3.75)); a.axis("off")
+    D = (b, d2, (b + d2) / 2); assert abs(D[2].mean()) < 1e-12
+    print(name, "MAD", [round(mad_(d), 3) for d in D], "sd", [round(d.std(), 3) for d in D])
+    for c, d, col, kd in zip(cx, D, (CLAY, BLUE, GREY), kinds):
+        vase(a, c, d, col, kd); m = d[N // 2]; cy = -2.0
+        a.text(c, -.32, f"MAD {mad_(d):.2f}%", ha="center", va="top", fontsize=8)
+        a.add_patch(plt.Circle((c, cy), .95 * abs(m), fc=col, ec="k", lw=1.1, alpha=.9))
+        a.text(c, cy - 1.05, f"move {m:+.1f}%\narea {np.pi*m*m:.2f}, rim {2*np.pi*abs(m):.2f}".replace("-", "−"), ha="center", va="top", fontsize=7.5)
+    for v in (H / 2, -2.0): a.text(1.8, v, "+", ha="center", va="center", fontsize=13); a.annotate("", (6.45, v), (5.15, v), arrowprops=dict(arrowstyle="->", lw=1.3))
+    for v, t in ((H / 2, "All days"), (-2.0, "One day (yellow)")): a.text(-1.95, v, t, rotation=90, ha="center", va="center", fontsize=8, color="#4A4A4A")
+    fig.savefig(out / name, dpi=400); plt.close(fig)
 
 # ---------- Figure B: moving the weight
 r1 = np.array([1.9, -1.5, .6, -.4, 1.1, -.8, .3, -2.6, .9, .5]); r2 = np.array([-.7, .9, .8, -1.1, .4, .5, -1.0, -.9, 1.3, -.2]); r1, r2 = r1 - r1.mean(), r2 - r2.mean()
