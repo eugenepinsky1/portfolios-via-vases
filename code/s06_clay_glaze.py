@@ -65,7 +65,7 @@ for z, d2, kinds, name in ((.6, .6 * b, ("amphora", "amphora", "amphora"), "fig_
         a.add_patch(plt.Circle((c, cy), .95 * abs(m), fc=col, ec="k", lw=1.1, alpha=.9))
         a.text(c, cy - 1.05, f"move {m:+.1f}%\narea {np.pi*m*m:.2f}, rim {2*np.pi*abs(m):.2f}".replace("-", "−"), ha="center", va="top", fontsize=7.5)
     for v in (H / 2, -2.0): a.text(1.8, v, "+", ha="center", va="center", fontsize=13); a.annotate("", (6.45, v), (5.15, v), arrowprops=dict(arrowstyle="->", lw=1.3))
-    for v, t in ((H / 2, "All days"), (-2.0, "One day (yellow)")): a.text(-1.95, v, t, rotation=90, ha="center", va="center", fontsize=8, color="#4A4A4A")
+    for v, t in ((H / 2, "Return vessel\n(all days)"), (-2.0, "Centered vessel\n(one day, yellow)")): a.text(-1.85, v, t, rotation=90, ha="center", va="center", fontsize=8, color="#4A4A4A")
     fig.savefig(out / name, dpi=400); plt.close(fig)
 
 # ---------- Figure B: moving the weight
